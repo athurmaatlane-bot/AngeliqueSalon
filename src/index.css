@@ -1,0 +1,73 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-ivory text-brown font-sans antialiased;
+  }
+
+  ::selection {
+    @apply bg-gold/30 text-brown-dark;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-cream;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-beige rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-gold/60;
+  }
+}
+
+@layer components {
+  .container-lux {
+    @apply mx-auto w-full max-w-7xl px-6 sm:px-8 lg:px-12;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-gold px-7 py-3.5 text-sm font-medium uppercase tracking-widest text-ivory transition-all duration-300 hover:bg-gold-dark hover:shadow-lg hover:shadow-gold/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-ivory;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-brown/30 bg-transparent px-7 py-3.5 text-sm font-medium uppercase tracking-widest text-brown transition-all duration-300 hover:border-gold hover:bg-cream hover:text-gold-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-ivory;
+  }
+
+  .btn-whatsapp {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-[#25D366] px-6 py-3 text-sm font-medium tracking-wide text-white transition-all duration-300 hover:bg-[#1da851] hover:shadow-lg hover:shadow-[#25D366]/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#25D366] focus-visible:ring-offset-2 focus-visible:ring-offset-ivory;
+  }
+
+  .input {
+    @apply w-full rounded-xl border border-brown/15 bg-cream/60 px-4 py-3 text-sm text-brown placeholder-brown/40 transition-all duration-200 focus:border-gold focus:bg-ivory focus:outline-none focus:ring-1 focus:ring-gold/40;
+  }
+
+  .section-eyebrow {
+    @apply mb-4 text-xs font-medium uppercase tracking-widest text-gold-dark;
+  }
+
+  .section-title {
+    @apply font-serif text-4xl font-semibold leading-tight text-brown sm:text-5xl lg:text-[3.4rem];
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+  }
+  .reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
